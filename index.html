@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Marmitaria Prato Cheio">
+<meta property="og:description" content="Comida caseira em Cidade Ocidental. Escolha sua marmita e confirme pelo WhatsApp.">
+<meta name="theme-color" content="#a51816">
+<meta name="description" content="Marmitaria Prato Cheio, comida caseira em Cidade Ocidental. Consulte o cardápio e monte seu pedido para confirmar pelo WhatsApp.">
+<title>Prato Cheio • Marmitaria em Cidade Ocidental</title>
+<link rel="icon" href="assets/marca.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script defer src="pedido.js"></script>
+</head>
+<body>
+<a class="skip" href="#cardapio">Pular para o cardápio</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="chef" viewBox="0 0 48 48"><path d="M13 32l-2-8a8.5 8.5 0 0 1 1-17c2 0 4 1 5 2a8.5 8.5 0 0 1 14 0c1-1 3-2 5-2a8.5 8.5 0 0 1 1 17l-2 8H13Zm1 6h20" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26s-6-3.7-6-7c0-3.8 4.3-4.3 6-1.8 1.7-2.5 6-2 6 1.8 0 3.3-6 7-6 7Z" fill="currentColor"/></symbol>
+ <symbol id="bowl" viewBox="0 0 48 48"><path d="M5 24h38c-1.5 11-8.5 17-19 17S6.5 35 5 24ZM9 42h30M16 19c-5-5 5-7 0-12m8 12c-5-5 5-7 0-12m8 12c-5-5 5-7 0-12" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+ <symbol id="chat" viewBox="0 0 24 24"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.8 7.3l-4.2 1 1.2-4a8.5 8.5 0 1 1 15.8-4.3Z" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M8.6 8.3c-.6.5-.8 1.5.1 3a8.8 8.8 0 0 0 4.1 3.7c1.5.6 2.7-.1 2.9-.9l-2.1-1.1-.8.8c-1.1-.5-2.2-1.6-2.7-2.6l.6-.9-.9-2Z" fill="currentColor"/></symbol>
+</svg>
+<header class="top"><div class="wrap top-inner">
+ <a class="brand" href="#inicio" aria-label="Prato Cheio, início"><span class="brand-icon"><svg aria-hidden="true"><use href="#chef"/></svg></span><span><small>Marmitaria</small><b>Prato Cheio</b></span></a>
+ <nav aria-label="Navegação principal"><a href="#cardapio">Cardápio</a><a href="#como-pedir">Como pedir</a><a href="#contato">Contato</a></nav>
+ <a class="button primary top-cta" href="#cardapio">Ver cardápio <svg><use href="#arrow"/></svg></a>
+</div></header>
+<main id="inicio">
+ <section class="hero">
+ <div class="wrap hero-grid">
+  <div class="hero-copy"><p class="kicker"><span></span> Friburgo B · Cidade Ocidental</p>
+  <h1>Comida caseira<br class="hero-break"> <em>feita com carinho.</em></h1>
+  <p class="lead">Arroz soltinho, feijão bem temperado e a sua mistura favorita. Monte a marmita do seu jeito e confirme pelo WhatsApp.</p>
+  <div class="hero-actions"><a class="button primary" href="#cardapio">Escolher minha marmita <svg><use href="#arrow"/></svg></a><a class="button outline" href="https://wa.me/5561982697592" target="_blank" rel="noopener noreferrer"><svg><use href="#chat"/></svg> Falar com a loja</a></div>
+  <p class="hero-meta">Segunda a sábado, das 11h às 15h <span aria-hidden="true">·</span> <b id="open-status">Horário de Brasília</b></p>
+  </div>
+  <figure class="hero-photo">
+   <img src="assets/hero.webp" alt="Imagem ilustrativa de prato feito com arroz, feijão, bife acebolado, fritas e salada" width="800" height="800" fetchpriority="high">
+   <figcaption>Imagem ilustrativa</figcaption><span class="plate-note" aria-hidden="true">♡</span><div class="price-stamp"><span>A partir de</span><strong>R$ 17</strong></div>
+  </figure>
+ </div>
+ </section>
+ <div class="strip"><div class="wrap strip-inner"><span><b>Entrega grátis</b> nas áreas atendidas</span><span><b>P, M ou G</b> você escolhe</span><span><b>Retirada</b> em Friburgo B</span></div></div>
+ <section id="cardapio" class="section wrap">
+  <div class="section-title"><div><p class="kicker"><span></span> Cardápio Prato Cheio</p><h2>Escolha sua marmita.</h2></div><p>Escolha o tamanho e a quantidade. Você confere o total antes de abrir o WhatsApp.</p></div>
+  <nav class="menu-jump" id="menu-jump" aria-label="Ir direto a um prato" hidden></nav>
+  <div class="menu" id="menu"></div>
+  <noscript><p>Ative o JavaScript para montar o pedido, ou <a href="https://wa.me/5561982697592">consulte o cardápio pelo WhatsApp</a>.</p></noscript>
+  <p class="fine">Imagens ilustrativas. Disponibilidade, área de entrega e horário de retirada são confirmados pela loja.</p>
+ </section>
+ <section id="como-pedir" class="how"><div class="wrap how-grid">
+  <div><p class="kicker"><span></span> Direto ao ponto</p><h2>Do pedido à mesa.</h2>
+  <ol class="steps"><li><b>Monte sua marmita</b><span>Escolha o prato, o tamanho e quantas você quer.</span></li><li><b>Revise o total</b><span>Indique se prefere entrega ou retirada antes de continuar.</span></li><li><b>Confirme com a loja</b><span>O WhatsApp abre com a mensagem pronta. Toque em enviar para solicitar o pedido.</span></li></ol></div>
+  <div class="delivery">
+   <p class="kicker">Entrega ou retirada</p><h3>Comida quentinha,<br>do seu jeito.</h3>
+   <p>Atendemos no Centro e em bairros de Cidade Ocidental. Consulte a cobertura pelo WhatsApp ou combine a retirada em Friburgo B.</p>
+   <details class="spin"><summary>Veja a embalagem em 3D <span aria-hidden="true">↻</span></summary><div class="spin-stage"><div class="box-3d" id="box-model" aria-hidden="true"><div class="box-lid"><svg><use href="#bowl"/></svg><b>Prato Cheio</b></div><div class="box-front"></div><div class="box-side"></div></div></div><button type="button" id="rotate" class="button outline">Girar embalagem</button><span id="spin-status" class="sr-only" role="status"></span></details>
+  </div>
+ </div></section>
+ <section id="duvidas" class="wrap section faq"><div><p class="kicker"><span></span> Antes de pedir</p><h2>Dúvidas rápidas.</h2></div>
+ <div><details><summary>Como sei se meu bairro é atendido?</summary><p>Combine a entrega com a loja pelo WhatsApp. A taxa é grátis para os endereços atendidos.</p></details>
+ <details><summary>Posso retirar o pedido?</summary><p>Sim. Selecione retirada ao revisar o pedido e confirme com a loja o local e o horário em Friburgo B.</p></details>
+ <details><summary>Quando o pedido fica confirmado?</summary><p>Depois que você enviar a mensagem e a loja responder confirmando. Abrir o WhatsApp não envia a mensagem sozinho.</p></details></div></section>
+</main>
+<footer id="contato"><div class="wrap footer-inner">
+ <div><a class="brand" href="#inicio"><span class="brand-icon"><svg aria-hidden="true"><use href="#chef"/></svg></span><span><small>Marmitaria</small><b>Prato Cheio</b></span></a><p>Comida caseira feita com carinho.</p></div>
+ <div><h2>Onde atendemos</h2><p>Friburgo B · Cidade Ocidental<br>Segunda a sábado · 11h às 15h</p></div>
+ <div><h2>Fale com a loja</h2><a href="https://wa.me/5561982697592" target="_blank" rel="noopener noreferrer">WhatsApp: (61) 98269-7592</a><a href="https://www.instagram.com/marmitariapratocheio2026/" target="_blank" rel="noopener noreferrer">Instagram: @marmitariapratocheio2026</a></div>
+</div><div class="wrap footer-bottom">© 2026 Marmitaria Prato Cheio · Prévia do cardápio</div></footer>
+<dialog id="review" aria-labelledby="review-title">
+ <div class="dialog-body">
+  <form method="dialog"><button class="close" aria-label="Fechar revisão do pedido" autofocus>×</button></form>
+  <p class="kicker"><span></span> Falta só confirmar</p><h2 id="review-title">Seu pedido</h2>
+  <dl class="order-details"><div><dt>Prato</dt><dd id="review-dish"></dd></div><div><dt>Tamanho e quantidade</dt><dd id="review-count"></dd></div><div><dt>Total dos itens</dt><dd id="review-total"></dd></div></dl>
+  <fieldset id="fulfillment"><legend>Como você prefere receber?</legend><label><input type="radio" name="receber" value="entrega" checked> Entrega</label><label><input type="radio" name="receber" value="retirada"> Retirada</label></fieldset>
+  <p class="fine" id="review-note">Entrega grátis nas áreas atendidas. Confirme se seu bairro é atendido.</p>
+  <details class="order-extra"><summary>Adicionar observação ao pedido</summary>
+  <label for="observacao">Observação culinária (opcional)</label><input id="observacao" type="text" maxlength="120" placeholder="Ex.: sem cebola, se possível" autocomplete="off" aria-describedby="obs-note">
+  <p id="obs-note" class="fine">O preparo depende da confirmação da loja. Não coloque endereço ou dados pessoais aqui.</p>
+  </details><details class="message"><summary>Ver mensagem que será aberta</summary><p id="message"></p><button type="button" id="copy" class="button outline">Copiar mensagem</button><span id="copy-status" role="status"></span></details>
+  <a id="send" class="button whatsapp" target="_blank" rel="noopener noreferrer"><svg><use href="#chat"/></svg> Abrir WhatsApp com o pedido</a>
+  <p class="fine center">Nada é enviado automaticamente. Confirme com a loja pelo WhatsApp.</p>
+ </div>
+</dialog>
+</body></html>
