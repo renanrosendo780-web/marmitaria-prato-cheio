@@ -1,88 +1,153 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Marmitaria Prato Cheio">
-<meta property="og:description" content="Comida caseira em Cidade Ocidental. Escolha sua marmita e confirme pelo WhatsApp.">
-<meta name="theme-color" content="#a51816">
-<meta name="description" content="Marmitaria Prato Cheio, comida caseira em Cidade Ocidental. Consulte o cardápio e monte seu pedido para confirmar pelo WhatsApp.">
-<title>Prato Cheio • Marmitaria em Cidade Ocidental</title>
-<link rel="icon" href="assets/marca.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css">
-<script defer src="pedido.js"></script>
-</head>
-<body>
-<a class="skip" href="#cardapio">Pular para o cardápio</a>
-<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <symbol id="chef" viewBox="0 0 48 48"><path d="M13 32l-2-8a8.5 8.5 0 0 1 1-17c2 0 4 1 5 2a8.5 8.5 0 0 1 14 0c1-1 3-2 5-2a8.5 8.5 0 0 1 1 17l-2 8H13Zm1 6h20" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26s-6-3.7-6-7c0-3.8 4.3-4.3 6-1.8 1.7-2.5 6-2 6 1.8 0 3.3-6 7-6 7Z" fill="currentColor"/></symbol>
- <symbol id="bowl" viewBox="0 0 48 48"><path d="M5 24h38c-1.5 11-8.5 17-19 17S6.5 35 5 24ZM9 42h30M16 19c-5-5 5-7 0-12m8 12c-5-5 5-7 0-12m8 12c-5-5 5-7 0-12" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
- <symbol id="chat" viewBox="0 0 24 24"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.8 7.3l-4.2 1 1.2-4a8.5 8.5 0 1 1 15.8-4.3Z" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M8.6 8.3c-.6.5-.8 1.5.1 3a8.8 8.8 0 0 0 4.1 3.7c1.5.6 2.7-.1 2.9-.9l-2.1-1.1-.8.8c-1.1-.5-2.2-1.6-2.7-2.6l.6-.9-.9-2Z" fill="currentColor"/></symbol>
-</svg>
-<header class="top"><div class="wrap top-inner">
- <a class="brand" href="#inicio" aria-label="Prato Cheio, início"><span class="brand-icon"><svg aria-hidden="true"><use href="#chef"/></svg></span><span><small>Marmitaria</small><b>Prato Cheio</b></span></a>
- <nav aria-label="Navegação principal"><a href="#cardapio">Cardápio</a><a href="#como-pedir">Como pedir</a><a href="#contato">Contato</a></nav>
- <a class="button primary top-cta" href="#cardapio">Ver cardápio <svg><use href="#arrow"/></svg></a>
-</div></header>
-<main id="inicio">
- <section class="hero">
- <div class="wrap hero-grid">
-  <div class="hero-copy"><p class="kicker"><span></span> Friburgo B · Cidade Ocidental</p>
-  <h1>Comida caseira<br class="hero-break"> <em>feita com carinho.</em></h1>
-  <p class="lead">Arroz soltinho, feijão bem temperado e a sua mistura favorita. Monte a marmita do seu jeito e confirme pelo WhatsApp.</p>
-  <div class="hero-actions"><a class="button primary" href="#cardapio">Escolher minha marmita <svg><use href="#arrow"/></svg></a><a class="button outline" href="https://wa.me/5561982697592" target="_blank" rel="noopener noreferrer"><svg><use href="#chat"/></svg> Falar com a loja</a></div>
-  <p class="hero-meta">Segunda a sábado, das 11h às 15h <span aria-hidden="true">·</span> <b id="open-status">Horário de Brasília</b></p>
-  </div>
-  <figure class="hero-photo">
-   <img src="assets/hero.webp" alt="Imagem ilustrativa de prato feito com arroz, feijão, bife acebolado, fritas e salada" width="800" height="800" fetchpriority="high">
-   <figcaption>Imagem ilustrativa</figcaption><span class="plate-note" aria-hidden="true">♡</span><div class="price-stamp"><span>A partir de</span><strong>R$ 17</strong></div>
-  </figure>
- </div>
- </section>
- <div class="strip"><div class="wrap strip-inner"><span><b>Entrega grátis</b> nas áreas atendidas</span><span><b>P, M ou G</b> você escolhe</span><span><b>Retirada</b> em Friburgo B</span></div></div>
- <section id="cardapio" class="section wrap">
-  <div class="section-title"><div><p class="kicker"><span></span> Cardápio Prato Cheio</p><h2>Escolha sua marmita.</h2></div><p>Escolha o tamanho e a quantidade. Você confere o total antes de abrir o WhatsApp.</p></div>
-  <nav class="menu-jump" id="menu-jump" aria-label="Ir direto a um prato" hidden></nav>
-  <div class="menu" id="menu"></div>
-  <noscript><p>Ative o JavaScript para montar o pedido, ou <a href="https://wa.me/5561982697592">consulte o cardápio pelo WhatsApp</a>.</p></noscript>
-  <p class="fine">Imagens ilustrativas. Disponibilidade, área de entrega e horário de retirada são confirmados pela loja.</p>
- </section>
- <section id="como-pedir" class="how"><div class="wrap how-grid">
-  <div><p class="kicker"><span></span> Direto ao ponto</p><h2>Do pedido à mesa.</h2>
-  <ol class="steps"><li><b>Monte sua marmita</b><span>Escolha o prato, o tamanho e quantas você quer.</span></li><li><b>Revise o total</b><span>Indique se prefere entrega ou retirada antes de continuar.</span></li><li><b>Confirme com a loja</b><span>O WhatsApp abre com a mensagem pronta. Toque em enviar para solicitar o pedido.</span></li></ol></div>
-  <div class="delivery">
-   <p class="kicker">Entrega ou retirada</p><h3>Comida quentinha,<br>do seu jeito.</h3>
-   <p>Atendemos no Centro e em bairros de Cidade Ocidental. Consulte a cobertura pelo WhatsApp ou combine a retirada em Friburgo B.</p>
-   <details class="spin"><summary>Veja a embalagem em 3D <span aria-hidden="true">↻</span></summary><div class="spin-stage"><div class="box-3d" id="box-model" aria-hidden="true"><div class="box-lid"><svg><use href="#bowl"/></svg><b>Prato Cheio</b></div><div class="box-front"></div><div class="box-side"></div></div></div><button type="button" id="rotate" class="button outline">Girar embalagem</button><span id="spin-status" class="sr-only" role="status"></span></details>
-  </div>
- </div></section>
- <section id="duvidas" class="wrap section faq"><div><p class="kicker"><span></span> Antes de pedir</p><h2>Dúvidas rápidas.</h2></div>
- <div><details><summary>Como sei se meu bairro é atendido?</summary><p>Combine a entrega com a loja pelo WhatsApp. A taxa é grátis para os endereços atendidos.</p></details>
- <details><summary>Posso retirar o pedido?</summary><p>Sim. Selecione retirada ao revisar o pedido e confirme com a loja o local e o horário em Friburgo B.</p></details>
- <details><summary>Quando o pedido fica confirmado?</summary><p>Depois que você enviar a mensagem e a loja responder confirmando. Abrir o WhatsApp não envia a mensagem sozinho.</p></details></div></section>
-</main>
-<footer id="contato"><div class="wrap footer-inner">
- <div><a class="brand" href="#inicio"><span class="brand-icon"><svg aria-hidden="true"><use href="#chef"/></svg></span><span><small>Marmitaria</small><b>Prato Cheio</b></span></a><p>Comida caseira feita com carinho.</p></div>
- <div><h2>Onde atendemos</h2><p>Friburgo B · Cidade Ocidental<br>Segunda a sábado · 11h às 15h</p></div>
- <div><h2>Fale com a loja</h2><a href="https://wa.me/5561982697592" target="_blank" rel="noopener noreferrer">WhatsApp: (61) 98269-7592</a><a href="https://www.instagram.com/marmitariapratocheio2026/" target="_blank" rel="noopener noreferrer">Instagram: @marmitariapratocheio2026</a></div>
-</div><div class="wrap footer-bottom">© 2026 Marmitaria Prato Cheio · Prévia do cardápio</div></footer>
-<dialog id="review" aria-labelledby="review-title">
- <div class="dialog-body">
-  <form method="dialog"><button class="close" aria-label="Fechar revisão do pedido" autofocus>×</button></form>
-  <p class="kicker"><span></span> Falta só confirmar</p><h2 id="review-title">Seu pedido</h2>
-  <dl class="order-details"><div><dt>Prato</dt><dd id="review-dish"></dd></div><div><dt>Tamanho e quantidade</dt><dd id="review-count"></dd></div><div><dt>Total dos itens</dt><dd id="review-total"></dd></div></dl>
-  <fieldset id="fulfillment"><legend>Como você prefere receber?</legend><label><input type="radio" name="receber" value="entrega" checked> Entrega</label><label><input type="radio" name="receber" value="retirada"> Retirada</label></fieldset>
-  <p class="fine" id="review-note">Entrega grátis nas áreas atendidas. Confirme se seu bairro é atendido.</p>
-  <details class="order-extra"><summary>Adicionar observação ao pedido</summary>
-  <label for="observacao">Observação culinária (opcional)</label><input id="observacao" type="text" maxlength="120" placeholder="Ex.: sem cebola, se possível" autocomplete="off" aria-describedby="obs-note">
-  <p id="obs-note" class="fine">O preparo depende da confirmação da loja. Não coloque endereço ou dados pessoais aqui.</p>
-  </details><details class="message"><summary>Ver mensagem que será aberta</summary><p id="message"></p><button type="button" id="copy" class="button outline">Copiar mensagem</button><span id="copy-status" role="status"></span></details>
-  <a id="send" class="button whatsapp" target="_blank" rel="noopener noreferrer"><svg><use href="#chat"/></svg> Abrir WhatsApp com o pedido</a>
-  <p class="fine center">Nada é enviado automaticamente. Confirme com a loja pelo WhatsApp.</p>
- </div>
-</dialog>
-</body></html>
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Prato Cheio • Cardápio da semana</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191917;color:#fff4df;font:16px Arial,sans-serif}a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}button{border:0;background:none;padding:0}button,a{transition:.23s}button:active,a:active{scale:.95}:focus-visible{outline:3px solid #f07740;outline-offset:3px}
+header,nav,.row,.cta,.brand,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{position:fixed;z-index:5;top:0;width:100%;padding:16px 6%;background:#191917e8;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff19}header:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:#eb9266;transform:scaleX(var(--p,0));transform-origin:left}.brand{font:bold 26px Georgia;letter-spacing:-1.4px;gap:8px}svg{width:22px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.brand svg{width:41px;color:#ef966c;stroke-width:2}nav{font-size:14px;gap:24px}nav button,.pill{min-height:44px;padding:0 17px;border-radius:30px;border:1px solid #ffffff36;background:#ffffff0c}nav button:hover,.pill:hover{background:#ffffff22}
+#story{height:172svh;background:radial-gradient(ellipse at 73% 33%,#383028,transparent 42%),#191917}
+.stage{position:sticky;top:0;height:100svh;padding:76px 7% 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}
+small{font:bold 11px Arial;letter-spacing:2.3px;text-transform:uppercase;color:#ee9e78}small:before{content:'';display:inline-block;width:29px;height:1px;background:currentColor;vertical-align:middle;margin-right:12px}
+h1,h2,h3{font:normal clamp(58px,6.85vw,132px)/.99 Georgia;letter-spacing:-.06em;margin:.29em 0 .48em}em{color:#efa078}h1 span{display:inline-block;white-space:pre}h1 b{font-weight:inherit;white-space:nowrap}
+.cta{width:fit-content;background:#ef996e;color:#251810;border-radius:40px;padding:17px 23px;font-weight:bold;font-size:15px;gap:25px}.cta:hover{background:#ffb48b;translate:0 -2px}
+.art{position:relative;width:min(40vw,60svh);aspect-ratio:1;margin:auto;transform:translateY(8%)}.disc,.food{position:absolute;inset:0}.disc{filter:drop-shadow(0 26px 24px #0009)}.food{background-image:url(assets/atlas.png);background-size:100% 100%;background-repeat:no-repeat;filter:drop-shadow(1px 8px 6px #24110250)}
+#plate{background-size:363.48% 204.57%;background-position:16.75% 2.1%}
+#rice{width:40%;height:40%;left:18%;top:19%;background-size:363.48% 204.57%;background-position:80.2% 4.15%}
+#beans{width:35%;height:35%;left:49%;top:19%;background-size:356% 200.2%;background-position:16.9% 100%}
+#main{width:61%;height:54%;left:20%;top:33%;background-size:316.67% 200.2%;background-position:81.2% 100%}
+.hint,.caption{position:absolute;bottom:5%;font-size:12px;color:#d0c6b9}.hint{left:7%}.caption{right:7%}.hint svg{margin-right:10px}
+main{position:relative;background:#faf3e7;color:#28221c;padding:65px 7%;min-height:105svh;scroll-margin-top:70px;border-radius:34px 34px 0 0;margin-top:-3svh}main small,dialog small{color:#994222}h2{font-size:clamp(39px,5vw,88px);margin-bottom:20px}p{line-height:1.5;color:#685c50;font-size:15px}#days{display:flex;gap:6px;margin:24px 0}#days button{flex:1;padding:13px 0;border-radius:16px;border:1px solid #d9cebc;font-weight:bold}#days button[aria-pressed=true]{background:#28221c;color:white}#days span{display:block;font-size:11px;color:#af4825;margin-top:4px}#days button[aria-pressed=true] span{color:#ffc29d}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 25px}article{position:relative}img{width:100%;aspect-ratio:1.57;object-fit:cover;border-radius:23px;display:block}.heart{position:absolute;right:14px;top:14px;background:#fff8efe6;backdrop-filter:blur(9px);border-radius:50%;width:46px;height:46px}.heart[aria-pressed=true] svg{fill:#b03f22;color:#b03f22;animation:pulse .5s}.heart[aria-pressed=true]:after{content:'';position:absolute;inset:7px;border-radius:50%;border:3px dotted #f58150;animation:burst .48s forwards}@keyframes pulse{35%{transform:scale(1.45) rotate(-10deg)}70%{transform:scale(.9)}}@keyframes burst{to{transform:scale(2);opacity:0}}
+h3{font-size:clamp(28px,2.6vw,52px);letter-spacing:-.045em;margin:20px 0 7px}article p{margin:0 0 20px}.order{background:#a53e20;color:white;border-radius:32px;padding:14px 20px;font-weight:bold}.order:hover{background:#782e19}.row{font-size:14px}footer{padding:44px 7%;flex-wrap:wrap;font-size:14px}
+dialog{border:0;border-radius:26px;padding:25px;background:#fff7ea;color:#271d15;width:min(94vw,450px)}dialog::backdrop{background:#100902aa;backdrop-filter:blur(5px)}dialog button:not(.order){border:1px solid #ccc;border-radius:50%;width:44px;height:44px;font-size:23px}textarea{width:100%;height:145px;resize:none;margin:20px 0;border:1px solid #c9bda9;border-radius:14px;padding:12px;font:16px/1.4 Arial}#status{display:block;margin-top:10px}
+@media(max-width:760px){header{padding:11px 5%}.brand{font-size:21px}.brand svg{width:32px}nav a,nav i{display:none}nav button{padding:0 12px}.stage{display:flex;flex-direction:column;text-align:center;justify-content:center;padding:66px 0 34px;gap:6svh}h1{font-size:min(14vw,7.3svh)}.cta{margin:auto;padding:14px 20px}.art{width:min(74vw,36svh);margin:0}.caption{bottom:4%;right:0;width:100%;font-size:10px}.hint{display:none}main{padding:44px 5%}#grid{grid-template-columns:1fr}#days{gap:4px}#days button{font-size:14px}small{font-size:10px}footer{gap:24px}}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}#story{height:100svh}.art{transform:none}.heart:after{display:none}}
+header{white-space:nowrap}.brand,h1,h2,h3{font-family:Georgia,'Liberation Serif','Times New Roman',serif}body{font-family:Arial,'Liberation Sans',sans-serif}
+#saved[aria-pressed=true]{color:#ffb28c}#saved[aria-pressed=true] svg{fill:currentColor}
+@media(max-width:760px){.art{transform:translateY(2%)}.caption{bottom:5%}.stage{gap:5svh}h1{font-size:min(15.5vw,7.65svh)}}
+@media(max-width:365px){.brand{font-size:18px;gap:4px}nav button{padding:0 9px;font-size:12px}.brand svg{width:27px}}
+@media(max-height:520px) and (orientation:landscape){.stage{display:grid;grid-template-columns:1fr 1fr;padding:65px 4% 15px;gap:0}.art{width:50svh}h1{font-size:10svh}.caption,.hint,small{display:none}.cta{padding:10px 18px}}
+@media(prefers-reduced-motion:reduce){.art{transform:none}}
+</style>
+<svg style="position:absolute;width:0;height:0"><defs><symbol id="love" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z"/></symbol></defs></svg>
+<header><a href="#story" class="brand"><svg viewBox="0 0 42 40"><path d="M3 20H39Q36 34 21 34T3 20M12 37H30M12 15C19 10 9 10 15 5M20 15C28 9 17 8 24 2M29 15C36 10 26 10 32 6"/></svg>Prato Cheio</a><nav><a href="#menu">Cardápio</a><button id="saved" aria-pressed="false" aria-label="Mostrar favoritos"><svg viewBox="0 0 24 24"><use href="#love"/></svg> Favoritos <output id=count>0</output></button></nav></header>
+<section id=story><div class=stage><div class=copy><small>Comida de casa</small><h1 aria-label="Bem-vindo ao seu Prato Cheio"><b>Bem-vindo</b><br><b>ao seu</b><br><em><b>Prato Cheio</b></em></h1><a href="#menu" class=cta>Ver cardápio <svg viewBox="0 0 24 24"><path d="M12 3V21M5 14L12 21 19 14"/></svg></a></div>
+<div class=art role=img aria-label="Montagem ilustrativa de arroz, feijão, frango e massa"><div class=disc><div class=food id=plate></div><div class=food id=rice></div><div class=food id=beans></div><div class=food id=main></div></div></div>
+<a class=hint href="#menu"><svg viewBox="0 0 24 24"><rect x=5 y=1 width=14 height=22 rx=7 /><path d="M12 6v4"/></svg>Role para montar o prato</a><div class=caption>Imagem ilustrativa</div></div></section>
+<main id=menu tabindex=-1><small>Prévia do cardápio</small><h2 id=heading>Cardápio da semana</h2><p>Semana de exemplo. Dias, nomes e ingredientes a confirmar.</p><div id=days></div><div id=grid aria-live=polite></div><p>Horários, região e opções de entrega ou retirada a confirmar.</p></main>
+<footer>Prato Cheio · Demonstração<a href="#story">Voltar ao início ↑</a></footer>
+<dialog aria-labelledby=title><div class=row><small>Pedido por WhatsApp</small><button id=closeBtn aria-label="Fechar">×</button></div><h3 id=title></h3><p>Simulação sem envio. Preço e número oficial a confirmar.</p><div class=row><button id=minus aria-label="Diminuir quantidade">−</button><output id=qty></output><button id=plus aria-label="Aumentar quantidade">+</button></div><textarea readonly aria-label="Mensagem para WhatsApp"></textarea><button class=order id=clip>Copiar pedido</button><output id=status></output></dialog>
+<script src="assets/gsap.js"></script><script src="assets/ScrollTrigger.js"></script><script>
+const $=s=>document.querySelector(s), reduced=matchMedia('(prefers-reduced-motion: reduce)'),week=['Seg','Ter','Qua','Qui','Sex'], today=new Date().getDay()-1
+const dishes=[
+['Carne com espaguete','Fatias de carne, feijão e salada colorida.',0],
+['Cremoso com arroz','Molho cremoso com o crocante da batata palha.',0],
+['Frango com espaguete','Frango dourado sobre a massa, com arroz.',1],
+['Frango com feijão','Arroz, feijão e espaguete com frango dourado.',1],
+['Frango com salada','Peças douradas com massa e salada cremosa.',2],
+['Cremoso com batata palha','Molho dourado, salada e batata palha fininha.',2],
+['Espaguete ao molho','Massa com molho cremoso e batata palha.',3],
+['Carne com purê','Carne dourada ao lado de uma porção de purê.',4]]
+let day=today>=0&&today<5?today:0,favs=[],only=false,current,q
+try{favs=JSON.parse(localStorage.pcFavorites||'[]')}catch{}
+function refresh(){
+ $('#count').value=favs.length
+ $('#saved').setAttribute('aria-pressed',only)
+ $('#heading').textContent=only?'Meus favoritos':'Cardápio da semana'
+ document.querySelectorAll('#days button').forEach((b,i)=>b.setAttribute('aria-pressed',!only&&i===day))
+ $('#grid').innerHTML=dishes.map(([name,desc,d],i)=> (only?favs.includes(i):day===d)?
+ '<article><img alt="'+name+'" src="assets/'+(3475-i)+'.jpg"><button class=heart aria-label="Favoritar '+name+'" aria-pressed="'+favs.includes(i)+'" onclick="like(this,'+i+')"><svg viewBox="0 0 24 24"><use href="#love"/></svg></button><h3>'+(only?week[d]+' · ':'')+name+'</h3><p>'+desc+'</p><div class=row>Preço a confirmar<button class=order onclick="order('+i+')">Pedir ↗</button></div></article>':'').join('')||'<p>Toque no coração de um prato para guardá-lo aqui. Escolha um dia acima para ver as opções.</p>'
+ if(!reduced.matches)$('#grid').animate([{opacity:.5,transform:'translateY(6px)'},{}],{duration:230})
+}
+$('#days').innerHTML=week.map((w,i)=>'<button onclick="choose('+i+')">'+w+(today===i?'<span>● Hoje</span>':'')+'</button>').join('')
+if(today<0||today>=5)$('#days').insertAdjacentHTML('beforebegin','<p>● Hoje é fim de semana. Explore os dias úteis.</p>')
+function choose(i){only=false;day=i;refresh();if(!reduced.matches)$('#days').children[i].animate([{scale:'.94'},{scale:'1.04'},{scale:1}],250)}
+function like(b,i){
+ favs=favs.includes(i)?favs.filter(n=>n!==i):[...favs,i]
+ try{localStorage.pcFavorites=JSON.stringify(favs)}catch{}
+ b.setAttribute('aria-pressed',favs.includes(i));$('#count').value=favs.length
+ if(only){refresh();($('.heart')||$('#saved')).focus({preventScroll:true})}
+}
+$('#saved').onclick=()=>{only=!only;refresh();$('#menu').focus({preventScroll:true});$('#menu').scrollIntoView()}
+function update(){
+ $('#qty').value=q;$('#minus').disabled=q===1;$('#plus').disabled=q>=99;$('#status').value=''
+ $('textarea').value='Olá, Prato Cheio! Gostaria de pedir '+q+' × '+current[0]+' ('+week[current[2]]+'). Podem confirmar ingredientes, disponibilidade, preço e formas de recebimento?'
+}
+function order(i){current=dishes[i];q=1;$('#title').textContent=current[0];update();$('dialog').showModal()}
+$('#minus').onclick=()=>{q--;update()};$('#plus').onclick=()=>{q++;update()}
+$('#closeBtn').onclick=()=>$('dialog').close()
+$('#clip').onclick=async()=>{try{await navigator.clipboard.writeText($('textarea').value);$('#status').value='Pedido copiado. Nada foi enviado.'}catch{$('textarea').select();$('#status').value='Selecione Copiar no seu aparelho.'}}
+refresh()
+// Coordinates in thousandths of a plate diameter. Progress is the only clock.
+function pour(mobile){
+ const layer=document.createElement('canvas'),ctx=layer.getContext('2d')
+ const res=mobile?620:960
+ layer.width=res;layer.height=res*1.5
+ layer.style.cssText='position:absolute;left:0;top:-50%;width:100%;height:150%;pointer-events:none'
+ layer.setAttribute('aria-hidden','true')
+ $('#main').before(layer)
+ let seed=921
+ const rnd=()=> (seed=seed*16807%2147483647)/2147483647
+ const unit=x=>Math.max(0,Math.min(x,1)),ease=x=>unit(x)**2*(3-2*unit(x))
+ function texture(bean){
+  const s=document.createElement('canvas');s.width=96;s.height=72
+  const c=s.getContext('2d'),g=c.createRadialGradient(34,22,1,45,31,45)
+  const colors=bean?(rnd()<.45?['#f6bc87','#bd682f','#843610','#53230f']:['#efb078','#ac5125','#702b12','#461b10']):['#fffef4','#f9edd2',rnd()<.5?'#d5bb94':'#decca9','#b89770']
+  colors.forEach((x,i)=>g.addColorStop([0,.33,.78,1][i],x))
+  c.fillStyle=g;c.shadowColor='#411a0b66';c.shadowBlur=4;c.shadowOffsetY=4
+  c.fill(new Path2D(bean?'M6 34C5 8 31 2 57 5C82 7 97 27 85 46Q73 63 51 54Q44 50 34 56C19 62 6 52 6 34Z':'M6 36C9 22 35 16 59 20Q94 23 88 36C85 44 54 47 36 46Q7 46 6 36Z'))
+  c.shadowColor='transparent';c.lineCap='round'
+  c.strokeStyle='#fff9da99';c.lineWidth=4;c.stroke(new Path2D(bean?'M18 25Q22 16 36 15':'M15 32Q36 24 61 27'))
+  c.strokeStyle=bean?'#672814aa':'#bea57f77';c.stroke(new Path2D(bean?'M32 47Q43 39 56 45':'M29 37Q51 38 69 33'))
+  if(bean){c.strokeStyle='#ebae72';c.lineWidth=2;c.stroke(new Path2D('M35 48Q42 44 49 46'))}
+  return s
+ }
+ const groups=[0,1].map(bean=>{
+  const sprites=Array.from({length:6},()=>texture(bean)),n=bean?(mobile?64:92):(mobile?340:520)
+  const grains=Array.from({length:n},(_,i)=>{
+   let angle=rnd()*6.283,r=Math.sqrt(rnd())*(bean?141:178),x=(bean?655:378)+Math.cos(angle)*r,y=(bean?365:390)+Math.sin(angle)*r
+   const size=(bean?56:25)*(.72+rnd()*.53),height=(mobile?510:620)+rnd()*170
+   const flight=Math.sqrt(2*height/((bean?25800:19800)*(1+rnd()*.22)))
+   const start=(bean?.065:-.145)+.455*i/n
+   return {x,y,size,height,flight,start,dx:((bean?726:286)-x)*.67+rnd()*114-57,spin:(rnd()-.5)*(bean?6:12),angle:rnd()*6.283,roll:rnd()*26-13,bounce:(bean?26:13)*(.65+rnd()*.65),sprite:sprites[i%6]}
+  })
+  return {grains,photo:$(bean?'#beans':'#rice'),offset:bean?.21:0}
+ })
+ function render(t){
+  ctx.resetTransform();ctx.clearRect(0,0,layer.width,layer.height)
+  for(const {grains,photo,offset} of groups){
+   const fill=ease((t-offset-.08)/.46)
+   photo.style.opacity=fill;photo.style.transform='scale('+(.32+.68*Math.sqrt(fill))+')'
+   for(const g of grains){
+    const age=t-g.start
+    if(age<=0||age>g.flight+.175)continue
+    const u=unit(age/g.flight),b=unit((age-g.flight)/.074),settle=ease((age-g.flight)/.105)
+    const x=g.x+g.dx*(1-u)+g.roll*(settle-1)
+    const y=g.y-g.height*(1-u*u)-4*g.bounce*b*(1-b)
+    const a=g.angle+g.spin*(u-1)+g.roll*.029*(settle-1)
+    const scale=res/1000,cos=Math.cos(a)*scale,sin=Math.sin(a)*scale
+    ctx.setTransform(cos,sin,-sin,cos,x*scale,(y+500)*scale)
+    ctx.globalAlpha=ease(age/.04)*ease((y+(mobile?245:400))/110)*(1-ease((age-g.flight-.067)/.108))
+    const w=g.size*(1+.11*(1-u)),h=.75*w*(.84+.16*Math.cos(a*2))
+    ctx.drawImage(g.sprite,-w/2,-h/2,w,h)
+   }
+  }
+ }
+ render(0)
+ return {render,dispose(){layer.remove();groups.forEach(({photo})=>{photo.style.opacity='';photo.style.transform=''})}}
+}
+
+gsap.registerPlugin(ScrollTrigger)
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
+ document.querySelectorAll('h1 b').forEach(b=>b.innerHTML=[...b.textContent].map(c=>'<span>'+c+'</span>').join(''))
+ gsap.from('h1 span',{opacity:0,y:14,duration:.38,stagger:.024})
+ gsap.from('.art',{opacity:0,rotation:-10,yPercent:6,delay:.66,duration:.7})
+ const mobile=innerWidth<=760
+ const rain=pour(mobile),clock={p:0}
+ let t=gsap.timeline({scrollTrigger:{trigger:'#story',start:'top top',end:'bottom bottom',scrub:true},defaults:{ease:'none'}})
+ t.fromTo('.disc',{scaleY:.68,rotation:-7},{scaleY:1,rotation:5,duration:1},0)
+ .to('.art',{scale:mobile?1.02:1.1,yPercent:mobile?-1:-8,duration:1},0)
+ .to(clock,{p:1,duration:1,onUpdate:()=>rain.render(clock.p)},0)
+ .from('#main',{yPercent:mobile?14:18,rotation:10,duration:.53},.42)
+ .to('.hint',{opacity:0,duration:.2},0)
+ return rain.dispose
+})
+ScrollTrigger.create({start:0,end:'max',onUpdate:s=>document.documentElement.style.setProperty('--p',s.progress)})
+</script></html>
